@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ agency_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% endblock %}">
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{ meta_pixel_id }}');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id={{ meta_pixel_id }}&ev=PageView&noscript=1"/></noscript>
+
+  <style>
+    :root {
+      --primary: {{ primary_color }};
+      --text: #1a1a1a;
+      --bg: #f8f8f6;
+      --white: #ffffff;
+      --accent: #e8b84b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 680px; margin: 0 auto; padding: 20px; }
+    .cta-btn {
+      background: var(--accent); color: var(--text); border: none;
+      padding: 18px 32px; font-size: 1.1rem; font-weight: 700;
+      border-radius: 4px; cursor: pointer; width: 100%; margin-top: 12px;
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+    .trust-badges { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+    .badge { background: var(--white); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; }
+    input, select {
+      width: 100%; padding: 14px; margin: 6px 0;
+      border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;
+    }
+    .privacy { font-size: 0.75rem; color: #666; margin-top: 8px; }
+    {% block extra_styles %}{% endblock %}
+  </style>
+</head>
+<body>
+  {% block content %}{% endblock %}
+
+  <script>
+    // Track UTM from URL
+    const params = new URLSearchParams(window.location.search);
+    const utmData = {
+      utm_source: params.get('utm_source') || '{{ utm_params.get("utm_source", "") }}',
+      utm_campaign: params.get('utm_campaign') || '{{ utm_params.get("utm_campaign", "") }}',
+      utm_content: params.get('utm_content') || '{{ utm_params.get("utm_content", "") }}',
+    };
+
+    // Lead form submission
+    const form = document.getElementById('lead-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        fbq('track', 'Lead');
+        fbq('track', 'CompleteRegistration');
+        const btn = form.querySelector('button');
+        btn.disabled = true;
+        btn.textContent = 'Invio in corso...';
+        const payload = {
+          ...Object.fromEntries(new FormData(form)),
+          ...utmData,
+          page_url: window.location.href,
+          submitted_at: new Date().toISOString(),
+        };
+        try {
+          await fetch('{{ webhook_url }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          document.getElementById('form-section').innerHTML = '<div style="text-align:center;padding:40px"><h2>Perfetto! Ti contattiamo entro 24 ore.</h2></div>';
+        } catch(err) {
+          btn.disabled = false;
+          btn.textContent = 'Riprova';
+        }
+      });
+
+      // Track form start
+      form.addEventListener('focusin', () => {
+        fbq('track', 'InitiateCheckout');
+      }, { once: true });
+    }
+  </script>
+</body>
+</html>

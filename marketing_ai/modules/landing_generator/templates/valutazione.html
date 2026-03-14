@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Valutazione Gratuita Casa a {{ zona }} — {{ agency_name }}{% endblock %}
+{% block meta_description %}Scopri quanto vale la tua casa a {{ zona }}. Valutazione professionale gratuita in 24 ore. Nessun impegno.{% endblock %}
+
+{% block content %}
+<div style="background: var(--primary); color: white; padding: 12px 20px; text-align: center; font-size: 0.9rem;">
+  🏆 Oltre 200 case valutate a Milano nel 2024
+</div>
+
+<div class="container">
+  <div style="text-align:center; padding: 32px 0 16px;">
+    <div style="font-size: 0.85rem; font-weight: 600; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">
+      VALUTAZIONE GRATUITA — {{ zona }}
+    </div>
+    <h1 style="font-size: 1.9rem; line-height: 1.2; font-weight: 800;">
+      {{ headline }}
+    </h1>
+    {% if subheadline %}
+    <p style="margin-top: 12px; font-size: 1.05rem; color: #444;">{{ subheadline }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Benefici -->
+  <div style="background: var(--white); border-radius: 8px; padding: 20px; margin: 16px 0;">
+    <strong style="display: block; margin-bottom: 12px;">Cosa ottieni:</strong>
+    {% for b in benefits %}
+    <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+      <span style="color: var(--primary); font-size: 1.2rem;">✓</span>
+      <span>{{ b }}</span>
+    </div>
+    {% else %}
+    <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+      <span style="color: var(--primary);">✓</span><span>Valutazione professionale del tuo immobile</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+      <span style="color: var(--primary);">✓</span><span>Prezzi recenti del tuo quartiere</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+      <span style="color: var(--primary);">✓</span><span>Stima tempi di vendita realistici</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+      <span style="color: var(--primary);">✓</span><span>Nessun impegno, nessun costo</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Form -->
+  <div id="form-section" style="background: var(--white); border-radius: 8px; padding: 24px; margin: 16px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06);">
+    <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Richiedi la tua valutazione gratuita</h2>
+    <p style="font-size: 0.9rem; color: #666; margin-bottom: 16px;">Risposta entro 24 ore lavorative</p>
+    <form id="lead-form">
+      <input type="text" name="first_name" placeholder="Il tuo nome *" required>
+      <input type="tel" name="phone" placeholder="Telefono *" required>
+      <input type="email" name="email" placeholder="Email (opzionale)">
+      <select name="property_zona">
+        <option value="">Zona della proprietà</option>
+        <option value="{{ zona }}" selected>{{ zona }}</option>
+        <option value="altra_zona">Altra zona di Milano</option>
+      </select>
+      <select name="selling_timeframe">
+        <option value="">Quando pensi di vendere?</option>
+        <option value="immediato">Il prima possibile</option>
+        <option value="3-6 mesi">Entro 3-6 mesi</option>
+        <option value="6-12 mesi">Entro 6-12 mesi</option>
+        <option value="solo curiosità">Solo per sapere il valore</option>
+      </select>
+      <button type="submit" class="cta-btn">Richiedi valutazione gratuita →</button>
+      <p class="privacy">🔒 I tuoi dati sono al sicuro. Non li condividiamo con terzi. Privacy Policy.</p>
+    </form>
+  </div>
+
+  {% if social_proof %}
+  <div style="text-align: center; padding: 16px; font-size: 0.9rem; color: #555;">
+    ⭐ {{ social_proof }}
+  </div>
+  {% endif %}
+
+  <!-- Footer trust -->
+  <div class="trust-badges" style="justify-content: center;">
+    <span class="badge">✓ Nessun impegno</span>
+    <span class="badge">✓ Gratuito</span>
+    <span class="badge">✓ Risposta 24h</span>
+    <span class="badge">✓ FIAIP Certificato</span>
+  </div>
+
+  <div style="text-align: center; padding: 20px; font-size: 0.8rem; color: #999;">
+    {{ agency_name }} — {{ agency_phone }}
+  </div>
+</div>
+{% endblock %}
